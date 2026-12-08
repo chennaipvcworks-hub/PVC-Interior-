@@ -1,815 +1,637 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Chennai Home Interiors</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-<style>
-  :root{--charcoal:#252525;--brown:#49372c;--gold:#d9a52e;--cream:#f8f6f0;--sand:#ede5d8;--line:#d3c5af;--peach:#ffefd6;--muted:#4f4635;--white:#fff;--r:12px;--rs:4px}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--cream);color:var(--charcoal);line-height:1.5;-webkit-font-smoothing:antialiased}
-  a{text-decoration:none;color:inherit}
-  img{display:block;max-width:100%}
-  ul{list-style:none}
-  .serif,h1,h2,h3{font-family:'Playfair Display',Georgia,'Times New Roman',serif}
-  .container{max-width:1280px;margin:0 auto;padding:0 24px;width:100%}
-  .icon{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .eyebrow{font-weight:600;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--brown)}
-  .title{font-family:'Playfair Display',serif;font-weight:600;font-size:40px;line-height:48px;letter-spacing:-.25px}
-  .sub{font-size:15px;line-height:24px;color:var(--muted);max-width:720px}
-  .center{text-align:center}
-  .center .sub{margin:0 auto}
-
-  /* buttons */
-  .btn-gold,.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:var(--rs);font-weight:600;font-size:14px;letter-spacing:.25px;white-space:nowrap;border:none;cursor:pointer;font-family:inherit;transition:filter .2s}
-  .btn-gold{background:var(--gold);color:var(--charcoal)}
-  .btn-gold:hover{filter:brightness(1.05)}
-  .btn-gold:disabled{opacity:.6;cursor:not-allowed}
-  .btn-outline{background:transparent;color:var(--sand);border:1px solid var(--sand)}
-  .btn-outline:hover{background:rgba(255,255,255,.06)}
-  .tlink{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--brown)}
-  .tlink:hover{color:var(--gold)}
-
-  /* header */
-  .site-header{background:var(--charcoal);border-bottom:1px solid var(--brown);position:sticky;top:0;z-index:50}
-  .header-inner{height:80px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-  .brand{display:flex;align-items:center;gap:12px}
-  .brand-mark{width:40px;height:40px;border-radius:var(--rs);background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--charcoal);flex-shrink:0}
-  .brand-name{font-family:'Playfair Display',serif;font-weight:600;font-size:18px;line-height:26px;letter-spacing:-.45px;color:var(--white);white-space:nowrap;display:block}
-  .brand-sub{font-weight:600;font-size:12px;line-height:16px;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);display:block}
-  .nav{display:flex;gap:32px;align-items:center}
-  .nav a{font-weight:600;font-size:14px;letter-spacing:.25px;color:var(--cream);white-space:nowrap;padding:8px 0}
-  .nav a:hover,.nav a.active{color:var(--gold)}
-  .menu-toggle{display:none;background:none;border:1px solid var(--brown);color:var(--cream);width:40px;height:40px;border-radius:var(--rs);cursor:pointer;align-items:center;justify-content:center}
-
-  /* pages: only the active one shows */
-  .page{display:none}
-  .page.active{display:block}
-
-  /* hero */
-  .hero{background:linear-gradient(90deg,#3b3026 0%,#252525 60%,#2e2a25 100%);border-bottom:1px solid var(--brown);padding:80px 0}
-  .hero.tall{padding:112px 0}
-  .hero-content{max-width:768px;display:flex;flex-direction:column;gap:16px}
-  .hero h1{font-weight:700;font-size:56px;line-height:64px;letter-spacing:-.5px;color:var(--white)}
-  .hero .lead{font-size:17px;line-height:28px;color:var(--sand);max-width:697px}
-  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
-  .crumb{display:flex;gap:8px;align-items:center;font-weight:600;font-size:12px;letter-spacing:.5px;color:var(--sand)}
-  .crumb a:hover{color:var(--gold)}
-  .crumb .cur{color:var(--gold)}
-
-  /* image placeholders - replace with <img> when you have photos */
-  .ph{background:linear-gradient(135deg,#e9dfcc 0%,#cdbb9c 100%);display:flex;align-items:center;justify-content:center;color:var(--brown);font-size:13px;font-weight:600;letter-spacing:.5px;text-align:center;padding:12px;width:100%;height:100%;min-height:220px}
-
-  /* sections */
-  .sec{padding:96px 0}
-  .s-cream{background:var(--cream)}
-  .s-sand{background:var(--sand)}
-  .s-dark{background:var(--charcoal);border-bottom:1px solid var(--brown)}
-  .head{display:flex;flex-direction:column;gap:8px;margin-bottom:40px}
-  .head.row{flex-direction:row;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
-  .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-  .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-  .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
-  .card .body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
-  .card h3{font-weight:600;font-size:20px;line-height:28px}
-  .card p{font-size:13px;line-height:20px;color:var(--muted)}
-  .card p.lg{font-size:15px;line-height:24px}
-  .box{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:25px;display:flex;flex-direction:column;gap:8px}
-  .box h3{font-weight:600;font-size:18px;line-height:26px}
-  .box p{font-size:13px;line-height:20px;color:var(--muted)}
-  .ibox{width:40px;height:40px;border-radius:var(--rs);background:var(--peach);color:var(--brown);display:flex;align-items:center;justify-content:center}
-  .lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--brown)}
-  .lnk:hover{color:var(--gold)}
-  .split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px;align-items:center}
-  .split .m{grid-column:1 / span 6;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-height:360px}
-  .split .c{grid-column:7 / span 6;display:flex;flex-direction:column;gap:20px}
-  .split.rev .m{grid-column:7 / span 6;order:2}
-  .split.rev .c{grid-column:1 / span 6;order:1}
-  .split .c p{font-size:15px;line-height:24px;color:var(--muted)}
-  .mini{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:21px 24px;font-weight:600;font-size:18px;font-family:'Playfair Display',serif}
-  .why{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:25px;display:flex;flex-direction:column;gap:8px}
-  .why h3{font-weight:600;font-size:18px;line-height:26px}
-  .why p{font-size:13px;line-height:20px;color:var(--muted)}
-  .why .ibox{margin-bottom:8px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{background:var(--sand);color:var(--charcoal);border:none;border-radius:9999px;padding:8px 16px;font-family:inherit;font-weight:600;font-size:12px;letter-spacing:.5px;cursor:pointer}
-  .chip.active,.chip:hover{background:var(--gold)}
-  .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-  .gal .it{position:relative;aspect-ratio:4/3;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--white)}
-  .gal .it .ph{position:absolute;inset:0}
-  .gal .tag{position:absolute;left:12px;bottom:12px;background:rgba(37,37,37,.9);color:var(--white);border-radius:var(--rs);padding:4px 12px;font-weight:600;font-size:12px;letter-spacing:.5px}
-  .gal .it[hidden]{display:none}
-  .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
-  .step{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px}
-  .num{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--charcoal);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-  .step h3{font-weight:600;font-size:18px;line-height:26px}
-  .step p{font-size:13px;line-height:20px;color:var(--muted)}
-  .tst{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:16px}
-  .tst q{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;line-height:26px;quotes:none}
-  .tst .who{font-weight:600;font-size:13px;color:var(--brown)}
-  .tst .where{font-size:12px;color:var(--muted)}
-  .faq{display:flex;flex-direction:column;gap:12px;max-width:896px;margin:0 auto}
-  .faq details{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px}
-  .faq summary{cursor:pointer;font-family:'Playfair Display',serif;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:'+';font-family:'Inter',sans-serif;font-size:22px;color:var(--brown)}
-  .faq details[open] summary::after{content:'–'}
-  .faq details p{margin-top:12px;font-size:15px;line-height:24px;color:var(--muted)}
-  .cta{background:var(--charcoal);border-bottom:1px solid var(--brown);padding:80px 0;text-align:center}
-  .cta h2{font-weight:600;font-size:40px;line-height:48px;color:var(--white)}
-  .cta p{font-size:17px;line-height:28px;color:var(--sand);margin:16px auto 0;max-width:640px}
-  .cta .acts{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:32px}
-  .cgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px;align-items:start}
-  .ccol{grid-column:1 / span 5;display:flex;flex-direction:column;gap:16px}
-  .fcol{grid-column:6 / span 7}
-  .icard{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:21px;display:flex;gap:16px;align-items:flex-start}
-  .ilabel{font-weight:600;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--brown);line-height:16px;margin-bottom:2px}
-  .ival{font-size:17px;line-height:28px}
-  .ival.sm{font-size:15px;line-height:24px}
-  .fcard{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:41px}
-  .fcard h2{font-weight:600;font-size:30px;line-height:38px}
-  .fcard .intro{font-size:15px;line-height:24px;color:var(--muted);margin-top:8px}
-  .enq{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-  .fld{display:flex;flex-direction:column;gap:6px}
-  .fld.full{grid-column:1 / -1}
-  .fld label{font-weight:600;font-size:12px;letter-spacing:.5px}
-  .fld input{background:var(--white);border:1px solid var(--line);border-radius:var(--rs);padding:13px 17px;font-family:inherit;font-size:15px;color:var(--charcoal);outline:none;width:100%;transition:border-color .2s,box-shadow .2s}
-  .fld input::placeholder{color:var(--muted);opacity:.85}
-  .fld input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,165,46,.2)}
-  .enq .acts{grid-column:1 / -1;padding-top:8px}
-  .enq .acts .btn-gold{width:100%}
-  .status{grid-column:1 / -1;font-size:14px;line-height:20px;border-radius:var(--rs);padding:12px 16px;display:none}
-  .status.show{display:block}
-  .status.success{background:#e7f4ea;color:#1d5c2f;border:1px solid #b9dfc3}
-  .status.error{background:#fbe9e7;color:#8a2a1d;border:1px solid #f0c2bb}
-  .mapgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:center}
-  .mapcard{grid-column:1 / span 7;background:var(--white);border:1px solid var(--line);border-radius:var(--r);min-height:260px;padding:64px 33px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
-  .mapcard h3{font-weight:600;font-size:20px;line-height:28px}
-  .mapcard p{font-size:13px;line-height:20px;color:var(--muted);max-width:448px}
-  .chatcard{grid-column:8 / span 5;background:var(--charcoal);border-radius:var(--r);padding:32px;display:flex;flex-direction:column;gap:16px}
-  .chatcard h3{font-weight:600;font-size:24px;line-height:32px;color:var(--white)}
-  .chatcard p{font-size:15px;line-height:24px;color:var(--sand)}
-  .chatcard .btn-gold{align-self:flex-start}
-
-  /* footer */
-  .foot{background:var(--charcoal);padding:64px 0 48px;color:var(--sand)}
-  .foot-top{display:flex;gap:40px;justify-content:center;border-bottom:1px solid var(--brown);padding-bottom:49px}
-  .fc{flex:1 0 0;min-width:0;display:flex;flex-direction:column;gap:12px}
-  .fb{display:flex;gap:12px;align-items:center}
-  .fb .brand-mark{width:36px;height:36px}
-  .fc p{font-size:13px;line-height:20px;letter-spacing:.1px}
-  .ft{font-weight:600;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);line-height:16px}
-  .fl{display:flex;flex-direction:column;gap:8px}
-  .fl li,.fl a{font-size:13px;line-height:20px;letter-spacing:.1px;color:var(--sand)}
-  .fl a:hover{color:var(--gold)}
-  .fl li{display:flex;gap:8px;align-items:flex-start}
-  .fl .icon{width:18px;height:18px;margin-top:1px}
-  .foot-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:32px;font-size:13px;line-height:20px;flex-wrap:wrap}
-  .foot-bot nav{display:flex;gap:24px}
-  .foot-bot a:hover{color:var(--gold)}
-
-  /* floating buttons */
-  .float{position:fixed;right:24px;bottom:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-end;z-index:60}
-  .fbtn{display:inline-flex;align-items:center;gap:8px;padding:13px 21px;border-radius:9999px;font-weight:600;font-size:14px;letter-spacing:.25px;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);white-space:nowrap}
-  .fcall{background:var(--brown);border:1px solid var(--gold);color:var(--white)}
-  .fwa{background:var(--gold);color:var(--charcoal);padding:12px 20px}
-
-  /* responsive */
-  @media (max-width:1100px){
-    .nav{gap:20px}.nav a{font-size:13px}
-    .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .hdr-wa{display:none}
-  }
-  @media (max-width:900px){
-    .nav,.hdr-wa{display:none}
-    .menu-toggle{display:inline-flex}
-    .site-header.open .nav{display:flex;flex-direction:column;align-items:flex-start;position:absolute;top:80px;left:0;right:0;background:var(--charcoal);padding:16px 24px 24px;border-bottom:1px solid var(--brown);gap:14px}
-    .hero h1{font-size:44px;line-height:52px}
-    .sec{padding:64px 0}
-    .g2,.g3,.split,.cgrid,.mapgrid{grid-template-columns:1fr}
-    .g3{display:flex;flex-direction:column}
-    .split .m,.split .c,.split.rev .m,.split.rev .c{grid-column:auto;order:0}
-    .ccol,.fcol,.mapcard,.chatcard{grid-column:1 / -1}
-    .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .foot-top{flex-wrap:wrap}.fc{flex:1 1 45%}
-    .title,.cta h2{font-size:32px;line-height:40px}
-  }
-  @media (max-width:640px){
-    .container{padding:0 16px}
-    .hero{padding:56px 0}.hero.tall{padding:56px 0}
-    .hero h1{font-size:36px;line-height:44px}
-    .hero .lead{font-size:15px;line-height:24px}
-    .fcard{padding:24px}
-    .enq{grid-template-columns:1fr}
-    .steps,.g4,.gal{grid-template-columns:1fr}
-    .title,.fcard h2{font-size:26px;line-height:34px}
-    .fc{flex:1 1 100%}
-    .foot-bot{flex-direction:column;align-items:flex-start}
-    .float{right:16px;bottom:16px}
-    .fbtn{padding:11px 16px;font-size:13px}
-    .fcall .lbl{display:none}
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chennai PVC Works | PVC, UPVC &amp; Modular Home Interiors</title>
+  <meta
+    name="description"
+    content="Chennai PVC Works provides practical PVC, UPVC, modular kitchens, wardrobes, loft coverings, and customised wooden interior solutions in Chennai."
+  />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
+<body data-page="home">
 
-<!-- ================= HEADER ================= -->
-<header class="site-header" id="siteHeader">
-  <div class="container header-inner">
-    <a class="brand" href="#home" data-link="home">
-      <span class="brand-mark"><svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span>
-      <span><span class="brand-name">[ADD BUSINESS NAME]</span><span class="brand-sub">Chennai Interiors</span></span>
-    </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="#home" data-page="home">Home</a>
-      <a href="#about" data-page="about">About Us</a>
-      <a href="#services" data-page="services">Services</a>
-      <a href="#gallery" data-page="gallery">Gallery</a>
-      <a href="#contact" data-page="contact">Contact Us</a>
-    </nav>
-    <a class="btn-gold hdr-wa" href="https://wa.me/910000000000" target="_blank" rel="noopener">
-      <svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>WhatsApp Enquiry
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
-      <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
-  </div>
-</header>
+  <header class="site-header" id="siteHeader"></header>
 
-<main>
-
-<!-- ================= HOME ================= -->
-<div class="page" id="page-home">
-  <section class="hero">
-    <div class="container hero-content">
-      <p class="eyebrow" style="color:var(--gold)">PVC | UPVC | MODERN HOME INTERIORS</p>
-      <h1>Transform Your Home with Beautifully Designed Interiors</h1>
-      <p class="lead">Explore thoughtfully planned PVC and UPVC interiors, modular kitchens, wardrobes and customised woodwork designed around your lifestyle.</p>
-      <div class="hero-actions">
-        <a class="btn-gold" href="#services">Explore Our Services</a>
-        <a class="btn-outline" href="#contact">Get a Free Consultation</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec s-cream">
-    <div class="container split">
-      <div class="m"><div class="ph">Modern residential modular kitchen in Chennai</div></div>
-      <div class="c">
-        <p class="eyebrow">ABOUT OUR COMPANY</p>
-        <h2 class="title">Interior Solutions Designed Around Your Lifestyle</h2>
-        <p>At [ADD BUSINESS NAME], we focus on creating practical and beautiful residential interiors through PVC, UPVC, modular kitchen solutions and customised woodwork. Our approach combines thoughtful space planning, suitable material selection and designs tailored to your home.</p>
-        <div><a class="tlink" href="#about">Discover More About Us →</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec s-sand">
-    <div class="container">
-      <div class="head row">
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <h2 class="title">Our Interior Solutions</h2>
-          <p class="sub">Explore interior solutions designed to make your home more functional, organised and beautiful.</p>
-        </div>
-        <a class="tlink" href="#contact">Request a Custom Quote →</a>
-      </div>
-      <div class="g4">
-        <article class="card"><div class="ph">PVC Interiors</div><div class="body"><h3>PVC Interiors</h3><p>Clean-lined PVC storage units, lofts, and residential panelling tailored to your rooms.</p><a class="lnk" href="#services">View Details →</a></div></article>
-        <article class="card"><div class="ph">UPVC Interiors</div><div class="body"><h3>UPVC Interiors</h3><p>Modern UPVC interior options for kitchens, cupboards, and everyday residential storage.</p><a class="lnk" href="#services">View Details →</a></div></article>
-        <article class="card"><div class="ph">PVC Modular Kitchens</div><div class="body"><h3>PVC Modular Kitchens</h3><p>Practical PVC kitchen cabinets and organised layouts planned for Indian cooking spaces.</p><a class="lnk" href="#services">View Details →</a></div></article>
-        <article class="card"><div class="ph">UPVC Modular Kitchens</div><div class="body"><h3>UPVC Modular Kitchens</h3><p>Structured UPVC cabinetry with sleek finishes and thoughtful workflow planning.</p><a class="lnk" href="#services">View Details →</a></div></article>
-        <article class="card"><div class="ph">PVC Wardrobes</div><div class="body"><h3>PVC Wardrobes</h3><p>Custom bedroom cupboards, sliding wardrobes, and integrated loft storage solutions.</p><a class="lnk" href="#services">View Details →</a></div></article>
-        <article class="card"><div class="ph">Modular Kitchen Interiors</div><div class="body"><h3>Modular Kitchen Interiors</h3><p>L-shaped, U-shaped, straight, and parallel kitchens designed for effortless daily use.</p><a class="lnk" href="#services">View Details →</a></div></article>
-        <article class="card"><div class="ph">Home Interiors</div><div class="body"><h3>Home Interiors</h3><p>Cohesive residential interior planning across living rooms, bedrooms, pooja units, and ceilings.</p><a class="lnk" href="#services">View Details →</a></div></article>
-        <article class="card"><div class="ph">Wooden Interior Works</div><div class="body"><h3>Wooden Interior Works</h3><p>Customised wooden TV showcases, pooja cupboards, bedroom wardrobes, and shelving.</p><a class="lnk" href="#services">View Details →</a></div></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec s-cream">
-    <div class="container split">
-      <div class="c">
-        <p class="eyebrow">SMART AND PRACTICAL</p>
-        <h2 class="title">PVC Interior Solutions</h2>
-        <p>Explore PVC interior options for kitchens, cupboards, wardrobes and selected home storage applications. Choose layouts and finishes based on your space and everyday requirements.</p>
-        <div class="g2" style="gap:12px">
-          <div class="mini">PVC Kitchen Cabinets</div><div class="mini">PVC Wardrobes</div>
-          <div class="mini">PVC Loft Covering</div><div class="mini">PVC Pooja &amp; TV Units</div>
-        </div>
-        <div><a class="btn-gold" href="#services">Explore PVC Interiors</a></div>
-      </div>
-      <div class="m"><div class="ph">PVC modular kitchen with two-tone cream and walnut cabinets</div></div>
-    </div>
-  </section>
-
-  <section class="sec s-sand">
-    <div class="container split rev">
-      <div class="m"><div class="ph">Contemporary UPVC interior wardrobe and storage unit</div></div>
-      <div class="c">
-        <p class="eyebrow">UPVC INTERIORS</p>
-        <h2 class="title">Explore Modern UPVC Interior Solutions</h2>
-        <p>Discover UPVC-based interior options for suitable kitchen and storage applications, with designs planned around your space and requirements.</p>
-        <div><a class="btn-gold" href="#services">Explore UPVC Interiors</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec s-cream">
-    <div class="container">
-      <div class="head center">
-        <h2 class="title">Beautiful Kitchens. Better Everyday Living.</h2>
-        <p class="sub">Discover kitchen interior solutions that combine thoughtful storage, functional layouts and attractive finishes.</p>
-      </div>
-      <div class="g2">
-        <article class="card"><div class="ph" style="min-height:280px">U-Shaped &amp; Parallel Kitchens</div><div class="body"><h3>U-Shaped &amp; Parallel Kitchens</h3><p>Maximised counter space and dedicated tall pantry storage for busy family kitchens.</p></div></article>
-        <article class="card"><div class="ph" style="min-height:280px">L-Shaped &amp; Straight Layouts</div><div class="body"><h3>L-Shaped &amp; Straight Layouts</h3><p>Tailored kitchen cabinetry in PVC, UPVC, and customised woodwork finishes to suit your apartment layout.</p><a class="lnk" href="#services">Explore Kitchen Interiors →</a></div></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec s-sand">
-    <div class="container">
-      <div class="head center">
-        <h2 class="title">Why Homeowners Choose Us</h2>
-        <p class="sub">Practical design decisions, transparent planning, and dedicated residential execution across Chennai.</p>
-      </div>
-      <div class="g3">
-        <div class="why"><div class="ibox"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l9 4v6c0 5-4 8-9 8s-9-3-9-8V7z"/></svg></div><h3>Customised Interior Solutions</h3><p>Every cabinet, wardrobe, and showcase is planned around your room dimensions and family habits.</p></div>
-        <div class="why"><div class="ibox"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg></div><h3>Thoughtful Space Planning</h3><p>Smart corner utilisation, loft coverings, and vertical storage that keep living areas uncluttered.</p></div>
-        <div class="why"><div class="ibox"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div><h3>PVC and UPVC Options</h3><p>Choose between PVC, UPVC, and wooden interior materials based on each room's usage and budget.</p></div>
-        <div class="why"><div class="ibox"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></div><h3>Practical Storage Designs</h3><p>Well-organised drawers, pooja cupboards, and wardrobe compartments built for daily convenience.</p></div>
-        <div class="why"><div class="ibox"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Attention to Finishing</h3><p>Clean edge alignment, smooth hardware fitting, and neat on-site installation across every project.</p></div>
-        <div class="why"><div class="ibox"><svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Customer-Focused Approach</h3><p>Clear communication from initial measurement through material selection and final handover.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec s-cream">
-    <div class="container">
-      <div class="head row">
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <h2 class="title">Interior Design Inspiration</h2>
-          <p class="sub">Reference interior compositions across modular kitchens, wardrobes, TV units, and ceiling panels.</p>
-        </div>
-        <a class="btn-gold" href="#gallery">View All Projects</a>
-      </div>
-      <div class="gal">
-        <div class="it"><div class="ph">PVC Kitchen Interiors</div><span class="tag">PVC Kitchen Interiors</span></div>
-        <div class="it"><div class="ph">UPVC Kitchen Interiors</div><span class="tag">UPVC Kitchen Interiors</span></div>
-        <div class="it"><div class="ph">PVC Wardrobes</div><span class="tag">PVC Wardrobes</span></div>
-        <div class="it"><div class="ph">Wooden Interior Works &amp; TV Units</div><span class="tag">Wooden Interior Works &amp; TV Units</span></div>
-        <div class="it"><div class="ph">Ceiling and Wall Panels</div><span class="tag">Ceiling and Wall Panels</span></div>
-        <div class="it"><div class="ph">Modular Kitchens</div><span class="tag">Modular Kitchens</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec s-sand">
-    <div class="container">
-      <div class="head center">
-        <h2 class="title">Our Working Process</h2>
-        <p class="sub">A clear, step-by-step workflow from your initial enquiry to final handover.</p>
-      </div>
-      <div class="steps">
-        <div class="step"><span class="num">1</span><h3>Understand Your Requirements</h3><p>Discuss your rooms, storage goals, and preferred interior style.</p></div>
-        <div class="step"><span class="num">2</span><h3>Space Measurement &amp; Planning</h3><p>Accurate site measurements in Chennai to plan every unit cleanly.</p></div>
-        <div class="step"><span class="num">3</span><h3>Material &amp; Design Selection</h3><p>Select PVC, UPVC, or wooden finishes, colours, and hardware.</p></div>
-        <div class="step"><span class="num">4</span><h3>Quotation &amp; Approval</h3><p>Review an itemised estimate and confirm the project scope.</p></div>
-        <div class="step"><span class="num">5</span><h3>Execution &amp; Handover</h3><p>Careful fabrication, installation, and final walkthrough.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec s-cream">
-    <div class="container">
-      <div class="head center">
-        <p class="eyebrow">Client Feedback</p>
-        <p class="sub">Placeholder layout ready for verified homeowner testimonials.</p>
-      </div>
-      <div class="g3">
-        <figure class="tst"><q>[Placeholder Testimonial: Genuine client feedback regarding modular kitchen planning and installation quality will be placed here.]</q><figcaption><div class="who">[Client Name Placeholder]</div><div class="where">[Chennai Neighbourhood]</div></figcaption></figure>
-        <figure class="tst"><q>[Placeholder Testimonial: Genuine client feedback regarding PVC wardrobe finishing and loft storage will be placed here.]</q><figcaption><div class="who">[Client Name Placeholder]</div><div class="where">[Chennai Neighbourhood]</div></figcaption></figure>
-        <figure class="tst"><q>[Placeholder Testimonial: Genuine client feedback regarding UPVC interiors and wooden showcase work will be placed here.]</q><figcaption><div class="who">[Client Name Placeholder]</div><div class="where">[Chennai Neighbourhood]</div></figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec s-sand">
-    <div class="container">
-      <div class="head center">
-        <h2 class="title">Frequently Asked Questions</h2>
-        <p class="sub">Common questions about PVC, UPVC, modular kitchens, and our Chennai interior services.</p>
-      </div>
-      <div class="faq">
-        <details open><summary>What are PVC interiors?</summary><p>PVC interiors use rigid polyvinyl chloride boards and profiles to craft modular kitchen cabinets, bedroom wardrobes, loft coverings, pooja cupboards, and wall panels.</p></details>
-        <details><summary>What is the difference between PVC and UPVC?</summary><p>Both are used for residential interiors. Our team will recommend the right material for each room based on its usage, finish preference and budget.</p></details>
-        <details><summary>Can PVC be used for modular kitchens?</summary><p>Yes. PVC is a practical choice for kitchen cabinets and organised layouts planned for Indian cooking spaces.</p></details>
-        <details><summary>Can I customise my PVC wardrobe?</summary><p>Yes. Wardrobes are planned around your room dimensions, storage needs and finish preferences.</p></details>
-        <details><summary>Do you provide home interior services in Chennai?</summary><p>Yes. We provide residential interior services across Chennai, from site measurement to final installation.</p></details>
-        <details><summary>How can I get an interior quotation?</summary><p>Use the enquiry form on the Contact Us page, call us, or message us on WhatsApp to schedule a site measurement.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec s-dark">
-    <div class="container cgrid" style="align-items:center">
-      <div class="ccol" style="gap:20px">
-        <h2 class="title" style="color:var(--white)">Let's Create a Home You'll Love Living In</h2>
-        <p style="font-size:17px;line-height:28px;color:var(--sand)">Have an interior project in mind? Let's discuss your requirements and explore the right solutions for your home.</p>
-        <div class="hero-actions" style="margin-top:0">
-          <a class="btn-gold" href="tel:+910000000000">Call for Consultation</a>
-          <a class="btn-outline" href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp Us</a>
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow eyebrow-gold">PVC | UPVC | MODERN HOME INTERIORS</p>
+        <h1>Transform Your Home with Beautifully Designed Interiors</h1>
+        <p class="lead">
+          Explore thoughtfully planned PVC and UPVC interiors, modular kitchens, wardrobes and
+          customised woodwork designed around your lifestyle in Chennai.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-gold" href="services.html">Explore Our Services</a>
+          <a class="btn-outline" href="contact.html">Get a Free Consultation</a>
         </div>
       </div>
-      <div class="fcol">
-        <div class="fcard">
-          <h2 class="serif">Request a Free Consultation</h2>
-          <p class="intro">Share your contact details and our Chennai team will call you back.</p>
-          <form class="enq enquiry-form" novalidate>
-            <div class="fld"><label>Full Name</label><input type="text" name="name" placeholder="Enter your full name" required /></div>
-            <div class="fld"><label>Phone Number</label><input type="tel" name="phone" placeholder="+91 [Phone Number]" /></div>
-            <div class="fld full"><label>Email Address</label><input type="email" name="email" placeholder="you@example.com" required /></div>
-            <div class="acts"><button type="submit" class="btn-gold">Submit Enquiry</button></div>
-            <div class="status" role="status" aria-live="polite"></div>
-          </form>
+    </section>
+
+    <section class="sec s-cream">
+      <div class="container split">
+        <div class="m">
+          <div class="media-slot">
+            <img
+              src="assets/images/home/about-kitchen.jpg"
+              alt="Modern residential modular kitchen in Chennai"
+              loading="lazy"
+            />
+            <div class="ph">Modern residential modular kitchen in Chennai</div>
+          </div>
+        </div>
+        <div class="c">
+          <p class="eyebrow">ABOUT OUR COMPANY</p>
+          <h2 class="title">Interior Solutions Designed Around Your Lifestyle</h2>
+          <p>
+            At <span data-config-text="businessName">Chennai PVC Works</span>, we focus on creating
+            practical and beautiful residential interiors through PVC, UPVC, modular kitchen
+            solutions and customised woodwork. Our approach combines thoughtful space planning,
+            suitable material selection and designs tailored to your home.
+          </p>
+          <div>
+            <a class="tlink" href="about.html">Discover More About Us →</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-</div>
+    </section>
 
-<!-- ================= ABOUT ================= -->
-<div class="page" id="page-about">
-  <section class="hero tall">
-    <div class="container hero-content">
-      <nav class="crumb"><a href="#home">Home</a><span>/</span><span class="cur">About Us</span></nav>
-      <h1>Creating Thoughtful Interior Spaces for Modern Homes</h1>
-      <p class="lead">Practical residential interior solutions across Chennai—combining PVC, UPVC, modular kitchens, and customised woodwork.</p>
-    </div>
-  </section>
-
-  <section class="sec s-cream">
-    <div class="container cgrid" style="align-items:center">
-      <div class="ccol" style="gap:20px">
-        <p class="eyebrow">COMPANY INTRODUCTION</p>
-        <h2 class="title">Crafted Around Everyday Living in Chennai</h2>
-        <p class="sub" style="font-size:17px;line-height:28px">At [ADD BUSINESS NAME], we partner with homeowners across Chennai to plan and execute functional, uncluttered residential interiors. From compact apartment kitchens to full-home wardrobes and wooden showcases, every unit is tailored to your space.</p>
-        <div class="box" style="padding:25px"><h3 class="serif">Our Story</h3><p>[Placeholder: Share how [ADD BUSINESS NAME] started in Chennai, your team's background in residential interior work, and your commitment to straightforward homeowner service.]</p></div>
-      </div>
-      <div class="fcol"><div class="ph" style="min-height:440px;border:1px solid var(--line);border-radius:var(--r)">Customised wooden interior work and shelving</div></div>
-    </div>
-  </section>
-
-  <section class="sec s-sand">
-    <div class="container g2">
-      <div class="box" style="padding:33px;gap:16px">
-        <div class="ibox"><svg class="icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <h2 class="serif" style="font-size:30px;line-height:38px">Our Vision</h2>
-        <p class="lg" style="font-size:15px;line-height:24px">To make well-planned, durable, and tastefully finished home interiors accessible to Chennai families without unnecessary complexity.</p>
-      </div>
-      <div class="box" style="padding:33px;gap:16px">
-        <div class="ibox"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
-        <h2 class="serif" style="font-size:30px;line-height:38px">Our Mission</h2>
-        <p class="lg" style="font-size:15px;line-height:24px">To listen carefully to each homeowner's requirements, recommend suitable PVC, UPVC, or wooden materials, and deliver clean, reliable installation.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec s-cream">
-    <div class="container cgrid" style="align-items:center">
-      <div class="ccol"><div class="ph" style="min-height:440px;border:1px solid var(--line);border-radius:var(--r)">Modern L-shaped modular kitchen cabinetry</div></div>
-      <div class="fcol" style="display:flex;flex-direction:column;gap:24px">
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <p class="eyebrow">OUR EXPERTISE</p>
-          <h2 class="title">Focused Residential Capabilities</h2>
-          <p class="sub">We specialise in PVC and UPVC modular kitchens, bedroom wardrobes, loft coverings, pooja cupboards, TV showcases, bathroom doors, ceiling and wall panels, and customised wooden interior works.</p>
+    <section class="sec s-sand">
+      <div class="container">
+        <div class="head row">
+          <div class="head-stack">
+            <h2 class="title">Our Interior Solutions</h2>
+            <p class="sub">
+              Explore interior solutions designed to make your home more functional, organised and
+              beautiful.
+            </p>
+          </div>
+          <a class="tlink" href="contact.html">Request a Custom Quote →</a>
         </div>
-        <div style="border-top:1px solid var(--line);padding-top:25px;display:flex;flex-direction:column;gap:8px">
-          <h3 class="serif" style="font-size:20px;line-height:28px">Our Approach to Quality</h3>
-          <p class="sub">Quality starts with accurate site measurement, continues with clean material selection matched to each room's conditions, and finishes with neat hardware alignment and handover.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="sec s-sand">
-    <div class="container">
-      <h2 class="title" style="margin-bottom:40px">Why Choose Us</h2>
-      <div class="g3">
-        <div class="why"><div class="ibox"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg></div><h3>Customised Layouts</h3><p>Designed specifically for your apartment floor plan and daily storage habits.</p></div>
-        <div class="why"><div class="ibox"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l9 4v6c0 5-4 8-9 8s-9-3-9-8V7z"/></svg></div><h3>Material Clarity</h3><p>Clear guidance on choosing PVC, UPVC, or wooden finishes for each room.</p></div>
-        <div class="why"><div class="ibox"><svg class="icon" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Transparent Process</h3><p>Straightforward quotations and dedicated communication from start to handover.</p></div>
-      </div>
-    </div>
-  </section>
+        <div class="g4">
+          <article class="card">
+            <div class="media-slot">
+              <img src="assets/images/services/pvc-interiors.jpg" alt="PVC Interiors" loading="lazy" />
+              <div class="ph">PVC Interiors</div>
+            </div>
+            <div class="body">
+              <h3>PVC Interiors</h3>
+              <p>Clean-lined PVC storage units, lofts, and residential panelling tailored to your rooms.</p>
+              <a class="lnk" href="services.html">View Details →</a>
+            </div>
+          </article>
 
-  <section class="cta">
-    <div class="container">
-      <h2 class="serif">Planning Home Interiors in Chennai?</h2>
-      <p>Speak with our team to schedule a site measurement or request an interior quotation.</p>
-      <div class="acts"><a class="btn-gold" href="#contact">Get a Free Consultation</a><a class="btn-outline" href="tel:+910000000000">Call Us Now</a></div>
-    </div>
-  </section>
-</div>
+          <article class="card">
+            <div class="media-slot">
+              <img src="assets/images/services/upvc-interiors.jpg" alt="UPVC Interiors" loading="lazy" />
+              <div class="ph">UPVC Interiors</div>
+            </div>
+            <div class="body">
+              <h3>UPVC Interiors</h3>
+              <p>Modern UPVC interior options for kitchens, cupboards, and everyday residential storage.</p>
+              <a class="lnk" href="services.html">View Details →</a>
+            </div>
+          </article>
 
-<!-- ================= SERVICES ================= -->
-<div class="page" id="page-services">
-  <section class="hero" style="padding:96px 0">
-    <div class="container hero-content">
-      <nav class="crumb"><a href="#home">Home</a><span>/</span><span class="cur">Services</span></nav>
-      <h1>Interior Solutions for Every Corner of Your Home</h1>
-      <p class="lead">From functional kitchen cabinets to customised wardrobes and complete residential interiors, explore solutions designed around your space and lifestyle.</p>
-    </div>
-  </section>
+          <article class="card">
+            <div class="media-slot">
+              <img src="assets/images/services/pvc-modular-kitchens.jpg" alt="PVC Modular Kitchens" loading="lazy" />
+              <div class="ph">PVC Modular Kitchens</div>
+            </div>
+            <div class="body">
+              <h3>PVC Modular Kitchens</h3>
+              <p>Practical PVC kitchen cabinets and organised layouts planned for Indian cooking spaces.</p>
+              <a class="lnk" href="services.html">View Details →</a>
+            </div>
+          </article>
 
-  <section class="sec s-cream">
-    <div class="container" style="display:flex;flex-direction:column;gap:40px">
-      <div><p class="eyebrow">CATEGORY A</p><h2 class="title">PVC Interior Solutions</h2></div>
-      <div class="g3">
-        <article class="card"><div class="ph">PVC Loft Covering and Storage</div><div class="body"><h3>PVC Loft Covering &amp; Pooja Cupboards</h3><p>Clean overhead loft shutters, pooja cupboards, and utility storage matched to your room finish.</p><a class="lnk" href="#contact">Learn More →</a></div></article>
-        <article class="card"><div class="ph">PVC Ceiling and Wall Panels</div><div class="body"><h3>PVC Ceiling &amp; Wall Panels</h3><p>Decorative fluted wall panels, TV showcase backdrops, and false ceiling profiles.</p><a class="lnk" href="#contact">Learn More →</a></div></article>
-        <article class="card"><div class="ph">PVC Bathroom Doors and Interior Doors</div><div class="body"><h3>PVC Doors &amp; Bathroom Doors</h3><p>Practical PVC door options for bathrooms, utility areas, and residential rooms.</p><a class="lnk" href="#contact">Learn More →</a></div></article>
-      </div>
-    </div>
-  </section>
+          <article class="card">
+            <div class="media-slot">
+              <img src="assets/images/services/upvc-modular-kitchens.jpg" alt="UPVC Modular Kitchens" loading="lazy" />
+              <div class="ph">UPVC Modular Kitchens</div>
+            </div>
+            <div class="body">
+              <h3>UPVC Modular Kitchens</h3>
+              <p>Structured UPVC cabinetry with sleek finishes and thoughtful workflow planning.</p>
+              <a class="lnk" href="services.html">View Details →</a>
+            </div>
+          </article>
 
-  <section class="sec s-sand">
-    <div class="container" style="display:flex;flex-direction:column;gap:40px">
-      <div><p class="eyebrow">CATEGORY B</p><h2 class="title">UPVC Interior Solutions</h2></div>
-      <div class="g2">
-        <article class="card"><div class="ph" style="min-height:300px">UPVC Modular Kitchens</div><div class="body"><h3>UPVC Modular Kitchens</h3><p class="lg">Structured UPVC kitchen cabinetry with clean profiles, smooth shutters, and planned storage zones.</p><a class="lnk" href="#contact">Learn More →</a></div></article>
-        <article class="card"><div class="ph" style="min-height:300px">UPVC Wardrobes and Storage</div><div class="body"><h3>UPVC Wardrobes &amp; Storage</h3><p class="lg">Tailored UPVC bedroom cupboards and utility storage units planned around your room dimensions.</p><a class="lnk" href="#contact">Learn More →</a></div></article>
-      </div>
-    </div>
-  </section>
+          <article class="card">
+            <div class="media-slot">
+              <img src="assets/images/services/pvc-wardrobes.jpg" alt="PVC Wardrobes" loading="lazy" />
+              <div class="ph">PVC Wardrobes</div>
+            </div>
+            <div class="body">
+              <h3>PVC Wardrobes</h3>
+              <p>Custom bedroom cupboards, sliding wardrobes, and integrated loft storage solutions.</p>
+              <a class="lnk" href="services.html">View Details →</a>
+            </div>
+          </article>
 
-  <section class="sec s-cream">
-    <div class="container" style="display:flex;flex-direction:column;gap:40px">
-      <div><p class="eyebrow">CATEGORY C</p><h2 class="title">Kitchen Interior Solutions</h2></div>
-      <div class="g2">
-        <article class="card"><div class="ph" style="min-height:300px">PVC Kitchen Cabinets</div><div class="body"><h3>PVC Modular Kitchens &amp; Cabinets</h3><p class="lg">Practical PVC base cabinets, overhead wall units, and tall pantry storage for Indian kitchens.</p><a class="lnk" href="#contact">Learn More →</a></div></article>
-        <article class="card"><div class="ph" style="min-height:300px">L-Shaped and U-Shaped Modular Kitchens</div><div class="body"><h3>L-Shaped, U-Shaped &amp; Parallel Kitchens</h3><p class="lg">Ergonomic kitchen layouts designed to maximise countertop workspace and everyday accessibility.</p><a class="lnk" href="#contact">Learn More →</a></div></article>
-      </div>
-    </div>
-  </section>
+          <article class="card">
+            <div class="media-slot">
+              <img src="assets/images/services/modular-kitchen-interiors.jpg" alt="Modular Kitchen Interiors" loading="lazy" />
+              <div class="ph">Modular Kitchen Interiors</div>
+            </div>
+            <div class="body">
+              <h3>Modular Kitchen Interiors</h3>
+              <p>L-shaped, U-shaped, straight, and parallel kitchens designed for effortless daily use.</p>
+              <a class="lnk" href="services.html">View Details →</a>
+            </div>
+          </article>
 
-  <section class="sec s-sand">
-    <div class="container g3">
-      <article class="card"><div class="ph">Wardrobe and Storage Solutions</div><div class="body"><span class="eyebrow">CATEGORY D</span><h3>Wardrobe &amp; Storage Solutions</h3><p>Sliding and hinged bedroom wardrobes, loft coverings, and customised internal shelving.</p><a class="lnk" href="#contact">Learn More →</a></div></article>
-      <article class="card"><div class="ph">Residential Home Interiors</div><div class="body"><span class="eyebrow">CATEGORY E</span><h3>Residential Home Interiors</h3><p>Complete apartment and independent home interior planning across living rooms, dining, and bedrooms.</p><a class="lnk" href="#contact">Learn More →</a></div></article>
-      <article class="card"><div class="ph">Wooden Interior Works</div><div class="body"><span class="eyebrow">CATEGORY F</span><h3>Wooden Interior Works</h3><p>Customised wooden TV units, pooja mandirs, study tables, and warm timber wall accents.</p><a class="lnk" href="#contact">Learn More →</a></div></article>
-    </div>
-  </section>
+          <article class="card">
+            <div class="media-slot">
+              <img src="assets/images/services/home-interiors.jpg" alt="Home Interiors" loading="lazy" />
+              <div class="ph">Home Interiors</div>
+            </div>
+            <div class="body">
+              <h3>Home Interiors</h3>
+              <p>Cohesive residential interior planning across living rooms, bedrooms, pooja units, and ceilings.</p>
+              <a class="lnk" href="services.html">View Details →</a>
+            </div>
+          </article>
 
-  <section class="cta">
-    <div class="container">
-      <h2 class="serif">Need Help Choosing Between PVC, UPVC, or Woodwork?</h2>
-      <p>Talk to our Chennai team for a free site measurement and material recommendation.</p>
-      <div class="acts"><a class="btn-gold" href="#contact">Request a Free Quotation</a></div>
-    </div>
-  </section>
-</div>
-
-<!-- ================= GALLERY ================= -->
-<div class="page" id="page-gallery">
-  <section class="hero">
-    <div class="container hero-content">
-      <nav class="crumb"><a href="#home">Home</a><span>/</span><span class="cur">Gallery</span></nav>
-      <h1>Explore Our Interior Design Inspiration</h1>
-      <p class="lead">Discover interior designs, storage solutions and finishing details across our PVC, UPVC, kitchen and home interior categories.</p>
-    </div>
-  </section>
-
-  <section class="sec s-cream" style="padding:64px 0">
-    <div class="container" style="display:flex;flex-direction:column;gap:40px">
-      <div class="chips" role="tablist" aria-label="Gallery categories">
-        <button class="chip active" data-filter="all">All</button>
-        <button class="chip" data-filter="pvc-kitchens">PVC Kitchens</button>
-        <button class="chip" data-filter="upvc-kitchens">UPVC Kitchens</button>
-        <button class="chip" data-filter="pvc-wardrobes">PVC Wardrobes</button>
-        <button class="chip" data-filter="upvc-wardrobes">UPVC Wardrobes</button>
-        <button class="chip" data-filter="home">Home Interiors</button>
-        <button class="chip" data-filter="wooden">Wooden Interiors</button>
-        <button class="chip" data-filter="panels">Ceiling and Wall Panels</button>
-        <button class="chip" data-filter="modular">Modular Kitchens</button>
-      </div>
-      <div class="gal">
-        <figure class="it" data-cat="pvc-kitchens"><div class="ph">PVC Kitchens design reference</div><figcaption class="tag">PVC Kitchens</figcaption></figure>
-        <figure class="it" data-cat="upvc-kitchens"><div class="ph">UPVC Kitchens design reference</div><figcaption class="tag">UPVC Kitchens</figcaption></figure>
-        <figure class="it" data-cat="pvc-wardrobes"><div class="ph">PVC Wardrobes design reference</div><figcaption class="tag">PVC Wardrobes</figcaption></figure>
-        <figure class="it" data-cat="upvc-wardrobes"><div class="ph">UPVC Wardrobes design reference</div><figcaption class="tag">UPVC Wardrobes</figcaption></figure>
-        <figure class="it" data-cat="home"><div class="ph">Home Interiors design reference</div><figcaption class="tag">Home Interiors</figcaption></figure>
-        <figure class="it" data-cat="wooden"><div class="ph">Wooden Interiors design reference</div><figcaption class="tag">Wooden Interiors</figcaption></figure>
-        <figure class="it" data-cat="panels"><div class="ph">Ceiling and Wall Panels design reference</div><figcaption class="tag">Ceiling and Wall Panels</figcaption></figure>
-        <figure class="it" data-cat="modular"><div class="ph">Modular Kitchens design reference</div><figcaption class="tag">Modular Kitchens</figcaption></figure>
-        <figure class="it" data-cat="modular"><div class="ph">U-shaped Modular Kitchen design reference</div><figcaption class="tag">Modular Kitchens</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta">
-    <div class="container">
-      <h2 class="serif">Like What You See?</h2>
-      <p>Tell us about your space and we'll plan a design like this for your home.</p>
-      <div class="acts"><a class="btn-gold" href="#contact">Request a Free Quotation</a></div>
-    </div>
-  </section>
-</div>
-
-<!-- ================= CONTACT ================= -->
-<div class="page" id="page-contact">
-  <section class="hero">
-    <div class="container hero-content">
-      <nav class="crumb"><a href="#home">Home</a><span>/</span><span class="cur">Contact Us</span></nav>
-      <h1>Let's Talk About Your Dream Home</h1>
-      <p class="lead">Have questions about PVC interiors, UPVC kitchens, wardrobes or home interior solutions? Get in touch with our team.</p>
-    </div>
-  </section>
-
-  <section class="sec s-cream">
-    <div class="container cgrid">
-      <div class="ccol">
-        <h2 class="title" style="font-size:30px;line-height:38px;padding-bottom:8px">Contact Information</h2>
-        <div class="icard"><div class="ibox"><svg class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div><div><div class="ilabel">Phone Number</div><div class="ival">[Phone Number]</div></div></div>
-        <div class="icard"><div class="ibox"><svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><div class="ilabel">WhatsApp</div><div class="ival">[WhatsApp Number]</div></div></div>
-        <div class="icard"><div class="ibox"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></div><div><div class="ilabel">Email</div><div class="ival">[Email Address]</div></div></div>
-        <div class="icard"><div class="ibox"><svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="ilabel">Address</div><div class="ival sm">[Business Address, Chennai, Tamil Nadu]</div></div></div>
-        <div class="icard"><div class="ibox"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><div class="ilabel">Working Hours</div><div class="ival sm">[Working Hours]</div></div></div>
-      </div>
-      <div class="fcol">
-        <div class="fcard">
-          <h2 class="serif">Request an Interior Quotation</h2>
-          <p class="intro">Fill in your details below and our Chennai team will reach out to schedule a site measurement.</p>
-          <form class="enq enquiry-form" novalidate>
-            <div class="fld"><label>Full Name</label><input type="text" name="name" placeholder="Enter your full name" required /></div>
-            <div class="fld"><label>Phone Number</label><input type="tel" name="phone" placeholder="+91 [Phone Number]" /></div>
-            <div class="fld full"><label>Email Address</label><input type="email" name="email" placeholder="you@example.com" required /></div>
-            <div class="acts"><button type="submit" class="btn-gold">Submit Enquiry</button></div>
-            <div class="status" role="status" aria-live="polite"></div>
-          </form>
+          <article class="card">
+            <div class="media-slot">
+              <img src="assets/images/services/wooden-interior-works.jpg" alt="Wooden Interior Works" loading="lazy" />
+              <div class="ph">Wooden Interior Works</div>
+            </div>
+            <div class="body">
+              <h3>Wooden Interior Works</h3>
+              <p>Customised wooden TV showcases, pooja cupboards, bedroom wardrobes, and shelving.</p>
+              <a class="lnk" href="services.html">View Details →</a>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec s-sand" style="padding:64px 0">
-    <div class="container mapgrid">
-      <div class="mapcard">
-        <svg class="icon" viewBox="0 0 24 24" style="width:40px;height:40px;color:var(--brown)"><path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2-6-2zM9 3v16M15 5v16"/></svg>
-        <h3 class="serif">Google Maps Location Placeholder</h3>
-        <p>[Business Address, Chennai, Tamil Nadu] — Embed your Google Maps iframe here once the studio address is confirmed.</p>
+    <section class="sec s-cream">
+      <div class="container split">
+        <div class="c">
+          <p class="eyebrow">SMART AND PRACTICAL</p>
+          <h2 class="title">PVC Interior Solutions</h2>
+          <p>
+            Explore PVC interior options for kitchens, cupboards, wardrobes and selected home
+            storage applications. Choose layouts and finishes based on your space and everyday
+            requirements.
+          </p>
+          <div class="g2 g2-tight">
+            <div class="mini">PVC Kitchen Cabinets</div>
+            <div class="mini">PVC Wardrobes</div>
+            <div class="mini">PVC Loft Covering</div>
+            <div class="mini">PVC Pooja &amp; TV Units</div>
+          </div>
+          <div>
+            <a class="btn-gold" href="services.html">Explore PVC Interiors</a>
+          </div>
+        </div>
+        <div class="m">
+          <div class="media-slot">
+            <img
+              src="assets/images/home/pvc-feature.jpg"
+              alt="PVC modular kitchen with two-tone cream and walnut cabinets"
+              loading="lazy"
+            />
+            <div class="ph">PVC modular kitchen with two-tone cream and walnut cabinets</div>
+          </div>
+        </div>
       </div>
-      <div class="chatcard">
-        <h3 class="serif">Prefer a Quick Chat?</h3>
-        <p>Send your floor plan or kitchen measurements directly on WhatsApp for a prompt response.</p>
-        <a class="btn-gold" href="https://wa.me/910000000000" target="_blank" rel="noopener">Message Us on WhatsApp</a>
+    </section>
+
+    <section class="sec s-sand">
+      <div class="container split rev">
+        <div class="m">
+          <div class="media-slot">
+            <img
+              src="assets/images/home/upvc-feature.jpg"
+              alt="Contemporary UPVC interior wardrobe and storage unit"
+              loading="lazy"
+            />
+            <div class="ph">Contemporary UPVC interior wardrobe and storage unit</div>
+          </div>
+        </div>
+        <div class="c">
+          <p class="eyebrow">UPVC INTERIORS</p>
+          <h2 class="title">Explore Modern UPVC Interior Solutions</h2>
+          <p>
+            Discover UPVC-based interior options for suitable kitchen and storage applications, with
+            designs planned around your space and requirements.
+          </p>
+          <div>
+            <a class="btn-gold" href="services.html">Explore UPVC Interiors</a>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
-</div>
+    </section>
 
-</main>
+    <section class="sec s-cream">
+      <div class="container">
+        <div class="head center">
+          <h2 class="title">Beautiful Kitchens. Better Everyday Living.</h2>
+          <p class="sub">
+            Discover kitchen interior solutions that combine thoughtful storage, functional layouts
+            and attractive finishes.
+          </p>
+        </div>
 
-<!-- ================= FOOTER (all pages) ================= -->
-<footer class="foot">
-  <div class="container">
-    <div class="foot-top">
-      <div class="fc">
-        <div class="fb"><span class="brand-mark" style="width:36px;height:36px"><svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span><span class="brand-name" style="font-size:18px">[ADD BUSINESS NAME]</span></div>
-        <p>Residential PVC, UPVC, modular kitchen, wardrobe, and customised wooden interior solutions in Chennai, Tamil Nadu.</p>
+        <div class="g2">
+          <article class="card">
+            <div class="media-slot card-lg">
+              <img
+                src="assets/images/home/kitchen-u-parallel.jpg"
+                alt="U-Shaped and Parallel Kitchens"
+                loading="lazy"
+              />
+              <div class="ph">U-Shaped &amp; Parallel Kitchens</div>
+            </div>
+            <div class="body">
+              <h3>U-Shaped &amp; Parallel Kitchens</h3>
+              <p>Maximised counter space and dedicated tall pantry storage for busy family kitchens.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="media-slot card-lg">
+              <img
+                src="assets/images/home/kitchen-l-straight.jpg"
+                alt="L-Shaped and Straight Layouts"
+                loading="lazy"
+              />
+              <div class="ph">L-Shaped &amp; Straight Layouts</div>
+            </div>
+            <div class="body">
+              <h3>L-Shaped &amp; Straight Layouts</h3>
+              <p>
+                Tailored kitchen cabinetry in PVC, UPVC, and customised woodwork finishes to suit
+                your apartment layout.
+              </p>
+              <a class="lnk" href="services.html">Explore Kitchen Interiors →</a>
+            </div>
+          </article>
+        </div>
       </div>
-      <div class="fc">
-        <div class="ft">Quick Links</div>
-        <ul class="fl">
-          <li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Contact Us</a></li>
-        </ul>
+    </section>
+
+    <section class="sec s-sand">
+      <div class="container">
+        <div class="head center">
+          <h2 class="title">Why Homeowners Choose Us</h2>
+          <p class="sub">
+            Practical design decisions, transparent planning, and dedicated residential execution
+            across Chennai.
+          </p>
+        </div>
+
+        <div class="g3">
+          <div class="why">
+            <div class="ibox">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3l9 4v6c0 5-4 8-9 8s-9-3-9-8V7z" />
+              </svg>
+            </div>
+            <h3>Customised Interior Solutions</h3>
+            <p>Every cabinet, wardrobe, and showcase is planned around your room dimensions and family habits.</p>
+          </div>
+
+          <div class="why">
+            <div class="ibox">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3h18v18H3zM3 9h18M9 21V9" />
+              </svg>
+            </div>
+            <h3>Thoughtful Space Planning</h3>
+            <p>Smart corner utilisation, loft coverings, and vertical storage that keep living areas uncluttered.</p>
+          </div>
+
+          <div class="why">
+            <div class="ibox">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M8 12h8M12 8v8" />
+              </svg>
+            </div>
+            <h3>PVC and UPVC Options</h3>
+            <p>Choose between PVC, UPVC, and wooden interior materials based on each room's usage and budget.</p>
+          </div>
+
+          <div class="why">
+            <div class="ibox">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M3 10h18" />
+              </svg>
+            </div>
+            <h3>Practical Storage Designs</h3>
+            <p>Well-organised drawers, pooja cupboards, and wardrobe compartments built for daily convenience.</p>
+          </div>
+
+          <div class="why">
+            <div class="ibox">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+            </div>
+            <h3>Attention to Finishing</h3>
+            <p>Clean edge alignment, smooth hardware fitting, and neat on-site installation across every project.</p>
+          </div>
+
+          <div class="why">
+            <div class="ibox">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <h3>Customer-Focused Approach</h3>
+            <p>Clear communication from initial measurement through material selection and final handover.</p>
+          </div>
+        </div>
       </div>
-      <div class="fc">
-        <div class="ft">Our Services</div>
-        <ul class="fl">
-          <li><a href="#services">PVC Interiors</a></li><li><a href="#services">UPVC Interiors</a></li><li><a href="#services">PVC Kitchen Interiors</a></li><li><a href="#services">UPVC Kitchen Interiors</a></li><li><a href="#services">PVC Wardrobes</a></li><li><a href="#services">Wooden Interior Works</a></li>
-        </ul>
+    </section>
+
+    <section class="sec s-cream">
+      <div class="container">
+        <div class="head row">
+          <div class="head-stack">
+            <h2 class="title">Interior Design Inspiration</h2>
+            <p class="sub">
+              Reference interior compositions across modular kitchens, wardrobes, TV units, and
+              ceiling panels.
+            </p>
+          </div>
+          <a class="btn-gold" href="gallery.html">View All Projects</a>
+        </div>
+
+        <div class="gal">
+          <div class="it">
+            <div class="media-slot">
+              <img src="assets/images/gallery/pvc-kitchens.jpg" alt="PVC Kitchen Interiors" loading="lazy" />
+              <div class="ph">PVC Kitchen Interiors</div>
+            </div>
+            <span class="tag">PVC Kitchen Interiors</span>
+          </div>
+
+          <div class="it">
+            <div class="media-slot">
+              <img src="assets/images/gallery/upvc-kitchens.jpg" alt="UPVC Kitchen Interiors" loading="lazy" />
+              <div class="ph">UPVC Kitchen Interiors</div>
+            </div>
+            <span class="tag">UPVC Kitchen Interiors</span>
+          </div>
+
+          <div class="it">
+            <div class="media-slot">
+              <img src="assets/images/gallery/pvc-wardrobes.jpg" alt="PVC Wardrobes" loading="lazy" />
+              <div class="ph">PVC Wardrobes</div>
+            </div>
+            <span class="tag">PVC Wardrobes</span>
+          </div>
+
+          <div class="it">
+            <div class="media-slot">
+              <img src="assets/images/gallery/wooden-interiors.jpg" alt="Wooden Interior Works and TV Units" loading="lazy" />
+              <div class="ph">Wooden Interior Works &amp; TV Units</div>
+            </div>
+            <span class="tag">Wooden Interior Works &amp; TV Units</span>
+          </div>
+
+          <div class="it">
+            <div class="media-slot">
+              <img src="assets/images/gallery/ceiling-wall-panels.jpg" alt="Ceiling and Wall Panels" loading="lazy" />
+              <div class="ph">Ceiling and Wall Panels</div>
+            </div>
+            <span class="tag">Ceiling and Wall Panels</span>
+          </div>
+
+          <div class="it">
+            <div class="media-slot">
+              <img src="assets/images/gallery/modular-kitchens.jpg" alt="Modular Kitchens" loading="lazy" />
+              <div class="ph">Modular Kitchens</div>
+            </div>
+            <span class="tag">Modular Kitchens</span>
+          </div>
+        </div>
       </div>
-      <div class="fc">
-        <div class="ft">Contact Information</div>
-        <ul class="fl">
-          <li><svg class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>[Phone Number]</span></li>
-          <li><svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>[WhatsApp Number]</span></li>
-          <li><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span>[Email Address]</span></li>
-          <li><svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>[Business Address, Chennai, Tamil Nadu]</span></li>
-        </ul>
+    </section>
+
+    <section class="sec s-sand">
+      <div class="container">
+        <div class="head center">
+          <h2 class="title">Our Working Process</h2>
+          <p class="sub">A clear, step-by-step workflow from your initial enquiry to final handover.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <span class="num">1</span>
+            <h3>Understand Your Requirements</h3>
+            <p>Discuss your rooms, storage goals, and preferred interior style.</p>
+          </div>
+          <div class="step">
+            <span class="num">2</span>
+            <h3>Space Measurement &amp; Planning</h3>
+            <p>Accurate site measurements in Chennai to plan every unit cleanly.</p>
+          </div>
+          <div class="step">
+            <span class="num">3</span>
+            <h3>Material &amp; Design Selection</h3>
+            <p>Select PVC, UPVC, or wooden finishes, colours, and hardware.</p>
+          </div>
+          <div class="step">
+            <span class="num">4</span>
+            <h3>Quotation &amp; Approval</h3>
+            <p>Review an itemised estimate and confirm the project scope.</p>
+          </div>
+          <div class="step">
+            <span class="num">5</span>
+            <h3>Execution &amp; Handover</h3>
+            <p>Careful fabrication, installation, and final walkthrough.</p>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="foot-bot">
-      <span>© 2026 [ADD BUSINESS NAME]. All rights reserved.</span>
-      <nav><a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a></nav>
-    </div>
-  </div>
-</footer>
+    </section>
 
-<!-- ================= FLOATING BUTTONS ================= -->
-<div class="float">
-  <a class="fbtn fcall" href="tel:+910000000000">
-    <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-    <span class="lbl">Call Now</span>
-  </a>
-  <a class="fbtn fwa" href="https://wa.me/910000000000" target="_blank" rel="noopener">
-    <svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>WhatsApp
-  </a>
-</div>
+    <section class="sec s-cream">
+      <div class="container">
+        <div class="head center">
+          <p class="eyebrow">Client Feedback</p>
+          <h2 class="title">What Chennai Homeowners Say</h2>
+          <p class="sub">
+            Feedback from residential modular kitchen, wardrobe, and interior projects across
+            Chennai.
+          </p>
+        </div>
 
-<script>
-(function () {
-  // ---- Apps Script endpoint ----
-  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzFlQESAPaqCAba14BRFuiY172VMQuU9khyS5oQMOdrM0HcwLvY_In0ubjTlHcMjh1d/exec";
+        <div class="g3">
+          <figure class="tst" data-testimonial-index="0">
+            <q>Very neat PVC modular kitchen and loft covering work for our apartment. Measurements were accurate, the finish looks clean, and handover was completed on time.</q>
+            <figcaption>
+              <div class="who">Karthik Subramanian</div>
+              <div class="where">M.G.R. Nagar, Chennai</div>
+            </figcaption>
+          </figure>
 
-  var header = document.getElementById("siteHeader");
-  var toggle = document.getElementById("menuToggle");
-  var pages = document.querySelectorAll(".page");
-  var navLinks = document.querySelectorAll("[data-page]");
+          <figure class="tst" data-testimonial-index="1">
+            <q>We chose Chennai PVC Works for our bedroom wardrobes and pooja unit. They explained PVC and UPVC material differences clearly and stayed within our budget.</q>
+            <figcaption>
+              <div class="who">Priya Venkatesh</div>
+              <div class="where">K.K. Nagar, Chennai</div>
+            </figcaption>
+          </figure>
 
-  // ---- Page switching via #hash (works when opened as a local file) ----
-  function showPage() {
-    var id = (location.hash || "#home").slice(1);
-    if (!document.getElementById("page-" + id)) id = "home";
-    pages.forEach(function (p) { p.classList.toggle("active", p.id === "page-" + id); });
-    navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-page") === id); });
-    header.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-    window.scrollTo(0, 0);
-  }
-  window.addEventListener("hashchange", showPage);
-  showPage();
+          <figure class="tst" data-testimonial-index="2">
+            <q>Good workmanship on our UPVC kitchen cabinets and TV showcase. Smooth hardware fitting and polite team throughout the installation.</q>
+            <figcaption>
+              <div class="who">Ramesh Narayanan</div>
+              <div class="where">Valasaravakkam, Chennai</div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-  // ---- Mobile menu ----
-  toggle.addEventListener("click", function () {
-    var open = header.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(open));
-  });
+    <section class="sec s-sand">
+      <div class="container">
+        <div class="head center">
+          <h2 class="title">Frequently Asked Questions</h2>
+          <p class="sub">
+            Common questions about PVC, UPVC, modular kitchens, and our Chennai interior services.
+          </p>
+        </div>
 
-  // ---- Gallery filter ----
-  document.querySelectorAll(".chip").forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      var f = chip.getAttribute("data-filter");
-      document.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("active", c === chip); });
-      document.querySelectorAll("#page-gallery .it").forEach(function (it) {
-        it.hidden = !(f === "all" || it.getAttribute("data-cat") === f);
-      });
-    });
-  });
+        <div class="faq">
+          <details open>
+            <summary>What are PVC interiors?</summary>
+            <p>
+              PVC interiors use rigid polyvinyl chloride boards and profiles to craft modular
+              kitchen cabinets, bedroom wardrobes, loft coverings, pooja cupboards, and wall panels.
+            </p>
+          </details>
+          <details>
+            <summary>What is the difference between PVC and UPVC?</summary>
+            <p>
+              Both are used for residential interiors. Our team will recommend the right material
+              for each room based on its usage, finish preference and budget.
+            </p>
+          </details>
+          <details>
+            <summary>Can PVC be used for modular kitchens?</summary>
+            <p>
+              Yes. PVC is a practical choice for kitchen cabinets and organised layouts planned for
+              Indian cooking spaces.
+            </p>
+          </details>
+          <details>
+            <summary>Can I customise my PVC wardrobe?</summary>
+            <p>
+              Yes. Wardrobes are planned around your room dimensions, storage needs and finish
+              preferences.
+            </p>
+          </details>
+          <details>
+            <summary>Do you provide home interior services in Chennai?</summary>
+            <p>
+              Yes. We provide residential interior services across Chennai, from site measurement to
+              final installation.
+            </p>
+          </details>
+          <details>
+            <summary>How can I get an interior quotation?</summary>
+            <p>
+              Use the enquiry form below or on the Contact Us page, call us at +91 87788 10924, or
+              message us on WhatsApp to schedule a site measurement.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
 
-  // ---- Enquiry forms (Google Apps Script) ----
-  document.querySelectorAll(".enquiry-form").forEach(function (form) {
-    var btn = form.querySelector("button[type=submit]");
-    var status = form.querySelector(".status");
+    <section class="sec s-dark">
+      <div class="container cgrid centered">
+        <div class="ccol" style="gap: 20px">
+          <h2 class="title" style="color: var(--white)">Let's Create a Home You'll Love Living In</h2>
+          <p style="font-size: 17px; line-height: 28px; color: var(--sand)">
+            Have an interior project in mind? Let's discuss your requirements and explore the right
+            solutions for your home.
+          </p>
+          <div class="hero-actions" style="margin-top: 0">
+            <a class="btn-gold" href="tel:+918778810924" data-config-phone>
+              Call for Consultation
+            </a>
+            <a
+              class="btn-outline"
+              href="https://wa.me/918778810924"
+              data-config-wa
+              target="_blank"
+              rel="noopener"
+            >
+              WhatsApp Us
+            </a>
+          </div>
+        </div>
 
-    function show(type, msg) {
-      status.className = "status show " + type;
-      status.textContent = msg;
-    }
-    function done() {
-      btn.disabled = false;
-      btn.textContent = "Submit Enquiry";
-    }
-    function onSuccess() {
-      show("success", "Thank you! Your enquiry has been sent. Our Chennai team will contact you shortly.");
-      form.reset();
-      done();
-    }
-    function onError() {
-      show("error", "Something went wrong while sending your enquiry. Please try again, or message us on WhatsApp.");
-      done();
-    }
+        <div class="fcol">
+          <div class="fcard">
+            <h2 class="serif">Request a Free Consultation</h2>
+            <p class="intro">Share your contact details and our Chennai team will call you back.</p>
+            <form class="enq enquiry-form" novalidate>
+              <div class="fld">
+                <label for="home-name">Full Name</label>
+                <input
+                  id="home-name"
+                  type="text"
+                  name="name"
+                  placeholder="Enter your full name"
+                  required
+                />
+              </div>
+              <div class="fld">
+                <label for="home-phone">Phone Number</label>
+                <input
+                  id="home-phone"
+                  type="tel"
+                  name="phone"
+                  placeholder="+91 87788 10924"
+                />
+              </div>
+              <div class="fld full">
+                <label for="home-email">Email Address</label>
+                <input
+                  id="home-email"
+                  type="email"
+                  name="email"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+              <div class="acts">
+                <button type="submit" class="btn-gold">Submit Enquiry</button>
+              </div>
+              <div class="status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var name = form.name.value.trim();
-      var email = form.email.value.trim();
-      var phone = form.phone ? form.phone.value.trim() : "";
+  <footer class="foot" id="siteFooter"></footer>
+  <div class="float" id="floatingActions"></div>
 
-      if (!name || !email) {
-        show("error", "Please enter your name and email address.");
-        return;
-      }
-
-      status.className = "status";
-      btn.disabled = true;
-      btn.textContent = "Sending...";
-
-      var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
-
-      fetch(url, { method: "GET", mode: "no-cors" })
-        .then(function () { onSuccess(); })
-        .catch(function () { onError(); });
-    });
-  });
-})();
-</script>
+  <script src="js/site-config.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
