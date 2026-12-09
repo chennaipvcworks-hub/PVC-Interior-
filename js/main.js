@@ -95,6 +95,159 @@
     }
   }
 
+  // ---- 2b. Apply Central Image Links (js/image-links.js) ----
+  function applyImageLinks() {
+    var links = window.IMAGE_LINKS || {};
+    document.querySelectorAll("img[data-img]").forEach(function (img) {
+      var key = img.getAttribute("data-img");
+      if (key && links[key]) {
+        img.setAttribute("src", links[key]);
+      }
+    });
+  }
+
+  // ---- 2c. Home Page Hero Carousel ----
+  function initHeroCarousel() {
+    var root = document.getElementById("heroCarousel");
+    if (!root) return;
+
+    var links = window.IMAGE_LINKS || {};
+    var slides = Array.isArray(links.heroCarousel) ? links.heroCarousel : [];
+    if (!slides.length) return;
+
+    var track = root.querySelector(".hc-track");
+    var captionEl = root.querySelector(".hc-caption");
+    var counterEl = root.querySelector(".hc-counter");
+    var dotsEl = root.querySelector(".hc-dots");
+    var prevBtn = root.querySelector(".hc-prev");
+    var nextBtn = root.querySelector(".hc-next");
+
+    if (!track) return;
+
+    track.innerHTML = slides
+      .map(function (item, i) {
+        return (
+          '<div class="hc-slide' +
+          (i === 0 ? " active" : "") +
+          '" role="group" aria-roledescription="slide" aria-label="' +
+          (i + 1) +
+          " of " +
+          slides.length +
+          '">' +
+          '  <img src="' +
+          item.src +
+          '" alt="' +
+          (item.caption || "Chennai PVC Works Interior").replace(/"/g, "&quot;") +
+          '" loading="' +
+          (i < 2 ? "eager" : "lazy") +
+          '" />' +
+          "</div>"
+        );
+      })
+      .join("");
+
+    if (dotsEl) {
+      dotsEl.innerHTML = slides
+        .map(function (item, i) {
+          return (
+            '<button type="button" class="hc-dot' +
+            (i === 0 ? " active" : "") +
+            '" data-slide="' +
+            i +
+            '" aria-label="View image ' +
+            (i + 1) +
+            ": " +
+            (item.caption || "") +
+            '"></button>'
+          );
+        })
+        .join("");
+    }
+
+    var current = 0;
+    var timer = null;
+    var slideEls = track.querySelectorAll(".hc-slide");
+    var dotEls = dotsEl ? dotsEl.querySelectorAll(".hc-dot") : [];
+
+    function goTo(index) {
+      current = (index + slides.length) % slides.length;
+      slideEls.forEach(function (el, i) {
+        el.classList.toggle("active", i === current);
+      });
+      dotEls.forEach(function (dot, i) {
+        dot.classList.toggle("active", i === current);
+      });
+      if (captionEl) captionEl.textContent = slides[current].caption || "";
+      if (counterEl) counterEl.textContent = current + 1 + " / " + slides.length;
+    }
+
+    function startAuto() {
+      stopAuto();
+      timer = setInterval(function () {
+        goTo(current + 1);
+      }, 4000);
+    }
+
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        goTo(current - 1);
+        startAuto();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        goTo(current + 1);
+        startAuto();
+      });
+    }
+    if (dotsEl) {
+      dotsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest(".hc-dot");
+        if (!btn) return;
+        var idx = parseInt(btn.getAttribute("data-slide"), 10);
+        if (!isNaN(idx)) {
+          goTo(idx);
+          startAuto();
+        }
+      });
+    }
+
+    root.addEventListener("mouseenter", stopAuto);
+    root.addEventListener("mouseleave", startAuto);
+    root.addEventListener("focusin", stopAuto);
+    root.addEventListener("focusout", startAuto);
+
+    var touchStartX = 0;
+    root.addEventListener(
+      "touchstart",
+      function (e) {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true }
+    );
+    root.addEventListener(
+      "touchend",
+      function (e) {
+        var diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 40) {
+          goTo(diff > 0 ? current - 1 : current + 1);
+          startAuto();
+        }
+      },
+      { passive: true }
+    );
+
+    goTo(0);
+    startAuto();
+  }
+
   // ---- 3. Media Image Fallback (shows .ph placeholder until image file exists) ----
   function initMediaSlots() {
     document.querySelectorAll(".media-slot img").forEach(function (img) {
@@ -227,10 +380,22 @@
               "Content-Type": "application/json",
               Accept: "application/json"
             },
-            body: JSON.stringify({ name: name, email: email, phone: phone })
+            body: JSON.stringify({
+              name: name,
+              email: email,
+              phone: phone,
+              _subject: "New Interior Enquiry - Chennai PVC Works",
+              _template: "table"
+            })
           })
             .then(function (res) {
               if (!res.ok) throw new Error("Request failed");
+              return res.json();
+            })
+            .then(function (data) {
+              if (data && data.success === "false") {
+                throw new Error(data.message || "Submission failed");
+              }
               onSuccess();
             })
             .catch(onError);
@@ -240,6 +405,8 @@
   }
 
   applySiteConfig();
+  applyImageLinks();
+  initHeroCarousel();
   initMediaSlots();
   initEnquiryForms();
 })();

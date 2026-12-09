@@ -35,10 +35,9 @@ window.SITE_CONFIG = {
   // 2) Optional iframe embed URL (Google Maps -> Share -> Embed a map -> copy src="...")
   googleMapsEmbedUrl: "",
 
-  // Form Submission Settings (Connected to Google Apps Script)
-  formEndpointType: "apps-script",
-  formEndpointUrl:
-    "https://script.google.com/macros/s/AKfycbzFlQESAPaqCAba14BRFuiY172VMQuU9khyS5oQMOdrM0HcwLvY_In0ubjTlHcMjh1d/exec",
+  // Form Submission Settings (Sends enquiries directly to supportpvcworks@gmail.com)
+  formEndpointType: "formsubmit",
+  formEndpointUrl: "https://formsubmit.co/ajax/supportpvcworks@gmail.com",
 
   // About Page Story (editable here)
   aboutStory:
