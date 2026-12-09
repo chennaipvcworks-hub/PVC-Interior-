@@ -23,26 +23,115 @@
 
   <main>
     <section class="hero">
-      <div class="container hero-content">
-        <p class="eyebrow eyebrow-gold">PVC | UPVC | MODERN HOME INTERIORS</p>
-        <h1>Transform Your Home with Beautifully Designed Interiors</h1>
-        <p class="lead">
-          Explore thoughtfully planned PVC and UPVC interiors, modular kitchens, wardrobes and
-          customised woodwork designed around your lifestyle in Chennai.
-        </p>
-        <div class="hero-actions">
-          <a class="btn-gold" href="services.html">Explore Our Services</a>
-          <a class="btn-outline" href="contact.html">Get a Free Consultation</a>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow eyebrow-gold">PVC | UPVC | MODERN HOME INTERIORS</p>
+          <h1>Custom PVC &amp; UPVC Interiors for Modern Chennai Homes</h1>
+          <p class="lead">
+            Explore thoughtfully planned PVC and UPVC interiors, modular kitchens, wardrobes and
+            customised woodwork designed around your lifestyle in Chennai.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-gold" href="services.html">Explore Our Services</a>
+            <a class="btn-outline" href="contact.html">Get a Free Consultation</a>
+          </div>
+        </div>
+
+        <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="Interior project gallery">
+          <div class="hc-viewport">
+            <div class="hc-track"></div>
+            <button type="button" class="hc-nav hc-prev" aria-label="Previous image">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button type="button" class="hc-nav hc-next" aria-label="Next image">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+          <div class="hc-bar">
+            <span class="hc-caption">PVC Modular Kitchen</span>
+            <span class="hc-counter">1 / 18</span>
+          </div>
+          <div class="hc-dots" aria-label="Choose slide"></div>
         </div>
       </div>
     </section>
 
     <section class="sec s-cream">
+      <div class="container">
+        <div class="head row">
+          <div class="head-stack">
+            <h2 class="title">Interior Design Inspiration</h2>
+            <p class="sub">
+              Reference interior compositions across modular kitchens, wardrobes, TV units, and
+              ceiling panels.
+            </p>
+          </div>
+          <a class="btn-gold" href="gallery.html">View All Projects</a>
+        </div>
+
+        <div class="gal">
+          <div class="it">
+            <div class="media-slot">
+              <img data-img="galPvcKitchens" src="assets/images/pvc-modular-kitchen.webp" alt="PVC Kitchen Interiors" loading="lazy" />
+              <div class="ph">PVC Kitchen Interiors</div>
+            </div>
+            <span class="tag">PVC Kitchen Interiors</span>
+          </div>
+
+          <div class="it">
+            <div class="media-slot">
+              <img data-img="galUpvcKitchens" src="assets/images/kitchen upvc.jpeg" alt="UPVC Kitchen Interiors" loading="lazy" />
+              <div class="ph">UPVC Kitchen Interiors</div>
+            </div>
+            <span class="tag">UPVC Kitchen Interiors</span>
+          </div>
+
+          <div class="it">
+            <div class="media-slot">
+              <img data-img="galPvcWardrobes" src="assets/images/pvc cupboard.jpeg" alt="PVC Wardrobes" loading="lazy" />
+              <div class="ph">PVC Wardrobes</div>
+            </div>
+            <span class="tag">PVC Wardrobes</span>
+          </div>
+
+          <div class="it">
+            <div class="media-slot">
+              <img data-img="galWoodenInteriors" src="assets/images/Bedroom wood works.jpeg" alt="Wooden Interior Works and TV Units" loading="lazy" />
+              <div class="ph">Wooden Interior Works &amp; TV Units</div>
+            </div>
+            <span class="tag">Wooden Interior Works &amp; TV Units</span>
+          </div>
+
+          <div class="it">
+            <div class="media-slot">
+              <img data-img="galCeilingWallPanels" src="assets/images/Hall Upvc 2.jpeg" alt="Ceiling and Wall Panels" loading="lazy" />
+              <div class="ph">Ceiling and Wall Panels</div>
+            </div>
+            <span class="tag">Ceiling and Wall Panels</span>
+          </div>
+
+          <div class="it">
+            <div class="media-slot">
+              <img data-img="galModularKitchens" src="assets/images/kitchen wood work 2.jpeg" alt="Modular Kitchens" loading="lazy" />
+              <div class="ph">Modular Kitchens</div>
+            </div>
+            <span class="tag">Modular Kitchens</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec s-sand">
       <div class="container split">
         <div class="m">
           <div class="media-slot">
             <img
-              src="assets/images/home/about-kitchen.jpg"
+              data-img="homeAboutKitchen"
+              src="assets/images/pvc-modular-kitchen.webp"
               alt="Modern residential modular kitchen in Chennai"
               loading="lazy"
             />
@@ -65,7 +154,7 @@
       </div>
     </section>
 
-    <section class="sec s-sand">
+    <section class="sec s-cream">
       <div class="container">
         <div class="head row">
           <div class="head-stack">
@@ -81,7 +170,7 @@
         <div class="g4">
           <article class="card">
             <div class="media-slot">
-              <img src="assets/images/services/pvc-interiors.jpg" alt="PVC Interiors" loading="lazy" />
+              <img data-img="svcPvcInteriors" src="assets/images/room pvc.jpeg" alt="PVC Interiors" loading="lazy" />
               <div class="ph">PVC Interiors</div>
             </div>
             <div class="body">
@@ -93,7 +182,7 @@
 
           <article class="card">
             <div class="media-slot">
-              <img src="assets/images/services/upvc-interiors.jpg" alt="UPVC Interiors" loading="lazy" />
+              <img data-img="svcUpvcInteriors" src="assets/images/Hall Upvc.jpeg" alt="UPVC Interiors" loading="lazy" />
               <div class="ph">UPVC Interiors</div>
             </div>
             <div class="body">
@@ -105,7 +194,7 @@
 
           <article class="card">
             <div class="media-slot">
-              <img src="assets/images/services/pvc-modular-kitchens.jpg" alt="PVC Modular Kitchens" loading="lazy" />
+              <img data-img="svcPvcModularKitchens" src="assets/images/pvc-modular-kitchen.webp" alt="PVC Modular Kitchens" loading="lazy" />
               <div class="ph">PVC Modular Kitchens</div>
             </div>
             <div class="body">
@@ -117,7 +206,7 @@
 
           <article class="card">
             <div class="media-slot">
-              <img src="assets/images/services/upvc-modular-kitchens.jpg" alt="UPVC Modular Kitchens" loading="lazy" />
+              <img data-img="svcUpvcModularKitchens" src="assets/images/kitchen upvc.jpeg" alt="UPVC Modular Kitchens" loading="lazy" />
               <div class="ph">UPVC Modular Kitchens</div>
             </div>
             <div class="body">
@@ -129,7 +218,7 @@
 
           <article class="card">
             <div class="media-slot">
-              <img src="assets/images/services/pvc-wardrobes.jpg" alt="PVC Wardrobes" loading="lazy" />
+              <img data-img="svcPvcWardrobes" src="assets/images/pvc cupboard.jpeg" alt="PVC Wardrobes" loading="lazy" />
               <div class="ph">PVC Wardrobes</div>
             </div>
             <div class="body">
@@ -141,7 +230,7 @@
 
           <article class="card">
             <div class="media-slot">
-              <img src="assets/images/services/modular-kitchen-interiors.jpg" alt="Modular Kitchen Interiors" loading="lazy" />
+              <img data-img="svcModularKitchenInteriors" src="assets/images/pvc kitchen 5.webp" alt="Modular Kitchen Interiors" loading="lazy" />
               <div class="ph">Modular Kitchen Interiors</div>
             </div>
             <div class="body">
@@ -153,7 +242,7 @@
 
           <article class="card">
             <div class="media-slot">
-              <img src="assets/images/services/home-interiors.jpg" alt="Home Interiors" loading="lazy" />
+              <img data-img="svcHomeInteriors" src="assets/images/Hall Upvc 2.jpeg" alt="Home Interiors" loading="lazy" />
               <div class="ph">Home Interiors</div>
             </div>
             <div class="body">
@@ -165,7 +254,7 @@
 
           <article class="card">
             <div class="media-slot">
-              <img src="assets/images/services/wooden-interior-works.jpg" alt="Wooden Interior Works" loading="lazy" />
+              <img data-img="svcWoodenInteriorWorks" src="assets/images/Kitchen wood work.jpeg" alt="Wooden Interior Works" loading="lazy" />
               <div class="ph">Wooden Interior Works</div>
             </div>
             <div class="body">
@@ -178,7 +267,7 @@
       </div>
     </section>
 
-    <section class="sec s-cream">
+    <section class="sec s-sand">
       <div class="container split">
         <div class="c">
           <p class="eyebrow">SMART AND PRACTICAL</p>
@@ -201,7 +290,8 @@
         <div class="m">
           <div class="media-slot">
             <img
-              src="assets/images/home/pvc-feature.jpg"
+              data-img="homePvcFeature"
+              src="assets/images/pvc kitchen 5.webp"
               alt="PVC modular kitchen with two-tone cream and walnut cabinets"
               loading="lazy"
             />
@@ -211,12 +301,13 @@
       </div>
     </section>
 
-    <section class="sec s-sand">
+    <section class="sec s-cream">
       <div class="container split rev">
         <div class="m">
           <div class="media-slot">
             <img
-              src="assets/images/home/upvc-feature.jpg"
+              data-img="homeUpvcFeature"
+              src="assets/images/room upvc.jpeg"
               alt="Contemporary UPVC interior wardrobe and storage unit"
               loading="lazy"
             />
@@ -237,7 +328,7 @@
       </div>
     </section>
 
-    <section class="sec s-cream">
+    <section class="sec s-sand">
       <div class="container">
         <div class="head center">
           <h2 class="title">Beautiful Kitchens. Better Everyday Living.</h2>
@@ -251,7 +342,8 @@
           <article class="card">
             <div class="media-slot card-lg">
               <img
-                src="assets/images/home/kitchen-u-parallel.jpg"
+                data-img="homeKitchenUParallel"
+                src="assets/images/Pvc kitchen top.webp"
                 alt="U-Shaped and Parallel Kitchens"
                 loading="lazy"
               />
@@ -266,7 +358,8 @@
           <article class="card">
             <div class="media-slot card-lg">
               <img
-                src="assets/images/home/kitchen-l-straight.jpg"
+                data-img="homeKitchenLStraight"
+                src="assets/images/kitchen upvc.jpeg"
                 alt="L-Shaped and Straight Layouts"
                 loading="lazy"
               />
@@ -285,7 +378,7 @@
       </div>
     </section>
 
-    <section class="sec s-sand">
+    <section class="sec s-cream">
       <div class="container">
         <div class="head center">
           <h2 class="title">Why Homeowners Choose Us</h2>
@@ -356,71 +449,6 @@
             </div>
             <h3>Customer-Focused Approach</h3>
             <p>Clear communication from initial measurement through material selection and final handover.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec s-cream">
-      <div class="container">
-        <div class="head row">
-          <div class="head-stack">
-            <h2 class="title">Interior Design Inspiration</h2>
-            <p class="sub">
-              Reference interior compositions across modular kitchens, wardrobes, TV units, and
-              ceiling panels.
-            </p>
-          </div>
-          <a class="btn-gold" href="gallery.html">View All Projects</a>
-        </div>
-
-        <div class="gal">
-          <div class="it">
-            <div class="media-slot">
-              <img src="assets/images/gallery/pvc-kitchens.jpg" alt="PVC Kitchen Interiors" loading="lazy" />
-              <div class="ph">PVC Kitchen Interiors</div>
-            </div>
-            <span class="tag">PVC Kitchen Interiors</span>
-          </div>
-
-          <div class="it">
-            <div class="media-slot">
-              <img src="assets/images/gallery/upvc-kitchens.jpg" alt="UPVC Kitchen Interiors" loading="lazy" />
-              <div class="ph">UPVC Kitchen Interiors</div>
-            </div>
-            <span class="tag">UPVC Kitchen Interiors</span>
-          </div>
-
-          <div class="it">
-            <div class="media-slot">
-              <img src="assets/images/gallery/pvc-wardrobes.jpg" alt="PVC Wardrobes" loading="lazy" />
-              <div class="ph">PVC Wardrobes</div>
-            </div>
-            <span class="tag">PVC Wardrobes</span>
-          </div>
-
-          <div class="it">
-            <div class="media-slot">
-              <img src="assets/images/gallery/wooden-interiors.jpg" alt="Wooden Interior Works and TV Units" loading="lazy" />
-              <div class="ph">Wooden Interior Works &amp; TV Units</div>
-            </div>
-            <span class="tag">Wooden Interior Works &amp; TV Units</span>
-          </div>
-
-          <div class="it">
-            <div class="media-slot">
-              <img src="assets/images/gallery/ceiling-wall-panels.jpg" alt="Ceiling and Wall Panels" loading="lazy" />
-              <div class="ph">Ceiling and Wall Panels</div>
-            </div>
-            <span class="tag">Ceiling and Wall Panels</span>
-          </div>
-
-          <div class="it">
-            <div class="media-slot">
-              <img src="assets/images/gallery/modular-kitchens.jpg" alt="Modular Kitchens" loading="lazy" />
-              <div class="ph">Modular Kitchens</div>
-            </div>
-            <span class="tag">Modular Kitchens</span>
           </div>
         </div>
       </div>
@@ -631,6 +659,7 @@
   <div class="float" id="floatingActions"></div>
 
   <script src="js/site-config.js"></script>
+  <script src="js/image-links.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/main.js"></script>
 </body>
